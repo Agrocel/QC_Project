@@ -1,0 +1,16 @@
+streamlit>=1.28.0
+plotly>=5.18.0
+pandas>=2.0.0
+numpy>=1.24.0
+openpyxl>=3.1.0
+# Required by the upload pipeline:
+#   - rapidfuzz: schema_mapper.py fuzzy column-name matching
+#   - odfpy:     ODS reader for .ods uploads
+#   - catboost:  early-warning + FCO classifier inference
+#   - shap:      root-cause attribution
+#   - scikit-learn: shared by EW + FCO bundles at unpickle time
+rapidfuzz>=3.0
+odfpy>=1.4
+catboost>=1.2
+shap>=0.43
+scikit-learn>=1.3

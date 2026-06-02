@@ -1,0 +1,78 @@
+# ─── Python ──────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ─── Virtual environments ────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+.env
+.envrc
+QC_Project/dashboard/.venv/
+
+# ─── Notebook / IDE ──────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ─── Streamlit ───────────────────────────────────────────────────────────────
+.streamlit/secrets.toml
+
+# ─── OS junk ─────────────────────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+__MACOSX/
+
+# ─── Project — generated outputs (do NOT commit) ─────────────────────────────
+QC_Project/output/
+QC_Project/**/output/
+**/output/uploads/
+**/output/analytics/
+**/output/inference/
+**/output/ml/
+**/output/refined_analytics/
+**/output/advanced_eda/
+
+# ─── Archive subfolders with generated artefacts (keep code, drop binaries) ──
+QC_Project/archive_unused/legacy_outputs/
+QC_Project/archive_unused/duplicate_datasets/
+QC_Project/archive_unused/test_artefacts/
+
+# ─── Backups / temp ──────────────────────────────────────────────────────────
+*.bak
+*.tmp
+*.log
+validation_out.txt
+
+# ─── Large model artefacts (uncomment to exclude if needed) ──────────────────
+# *.pkl
+# *.joblib
+# *.cbm
+# *.h5

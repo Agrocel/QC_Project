@@ -1,0 +1,681 @@
+/* ──────────────────────────────────────────────────────────────────
+   Agrocel Industrial AI Copilot — Theme
+   Modern industrial dashboard: lighter dark, professional, calm
+─────────────────────────────────────────────────────────────────── */
+
+/* ── Base palette ─────────────────────────────────────────────────── */
+:root {
+    --bg-primary:    #0d1421;        /* deepest background */
+    --bg-surface:    #18233a;        /* card surface */
+    --bg-surface-2:  #1f2b45;        /* elevated card */
+    --bg-hover:      #243352;
+    --border:        #2a3a5a;
+    --border-soft:   #243353;
+
+    --text-primary:   #e8eef9;
+    --text-secondary: #a4b5d2;
+    --text-muted:     #6f81a4;
+
+    --accent:        #38bdf8;        /* cyan */
+    --accent-2:      #818cf8;        /* indigo */
+    --healthy:       #22c55e;
+    --warning:       #f59e0b;
+    --danger:        #ef4444;
+    --critical:      #dc2626;
+    --info:          #38bdf8;
+
+    --radius-sm: 8px;
+    --radius:    12px;
+    --radius-lg: 16px;
+    --shadow:    0 4px 18px rgba(0,0,0,0.25);
+}
+
+/* ── App container ────────────────────────────────────────────────── */
+.stApp { background: var(--bg-primary); color: var(--text-primary); }
+
+.block-container {
+    padding-top: 1.6rem;
+    padding-bottom: 3rem;
+    max-width: 1500px;
+}
+
+/* ── Sidebar (lighter, calm) ──────────────────────────────────────── */
+section[data-testid="stSidebar"] {
+    background: #111a2c;
+    border-right: 1px solid var(--border-soft);
+}
+section[data-testid="stSidebar"] .stMarkdown,
+section[data-testid="stSidebar"] label,
+section[data-testid="stSidebar"] p,
+section[data-testid="stSidebar"] h3 {
+    color: var(--text-secondary);
+}
+section[data-testid="stSidebar"] h3 { color: var(--text-primary); font-weight: 600; }
+
+/* Sidebar nav links (Streamlit auto-generated page links) */
+section[data-testid="stSidebar"] a[data-testid="stPageLink-NavLink"],
+section[data-testid="stSidebar"] [data-testid="stSidebarNavLink"] {
+    color: var(--text-secondary) !important;
+    border-radius: 6px;
+    padding: 6px 10px;
+    transition: background .15s ease, color .15s ease;
+}
+section[data-testid="stSidebar"] a[data-testid="stPageLink-NavLink"]:hover,
+section[data-testid="stSidebar"] [data-testid="stSidebarNavLink"]:hover {
+    background: var(--bg-surface-2);
+    color: var(--text-primary) !important;
+}
+section[data-testid="stSidebar"] [aria-current="page"],
+section[data-testid="stSidebar"] [data-testid="stSidebarNavLink"][aria-current="page"] {
+    background: var(--bg-surface-2);
+    color: var(--accent) !important;
+    font-weight: 600;
+    border-left: 3px solid var(--accent);
+}
+
+/* Multiselect chips in sidebar — calmer, less neon */
+section[data-testid="stSidebar"] [data-baseweb="tag"] {
+    background-color: var(--bg-surface-2) !important;
+    border: 1px solid var(--border-soft) !important;
+    color: var(--text-primary) !important;
+    border-radius: 6px !important;
+}
+section[data-testid="stSidebar"] [data-baseweb="tag"] span {
+    color: var(--text-primary) !important;
+    font-weight: 500;
+}
+section[data-testid="stSidebar"] [data-baseweb="tag"] svg { color: var(--text-muted); }
+
+/* Sidebar select boxes */
+section[data-testid="stSidebar"] [data-baseweb="select"] > div {
+    background: var(--bg-surface) !important;
+    border-color: var(--border-soft) !important;
+}
+section[data-testid="stSidebar"] [data-baseweb="select"] input { color: var(--text-primary) !important; }
+
+/* Main area multiselect chips (e.g. Risk Monitor controls) */
+[data-baseweb="tag"] {
+    background-color: var(--bg-surface-2) !important;
+    border: 1px solid var(--border-soft) !important;
+    color: var(--text-primary) !important;
+    border-radius: 6px !important;
+}
+[data-baseweb="tag"] span { color: var(--text-primary) !important; }
+
+/* ── Typography ───────────────────────────────────────────────────── */
+html, body, .stMarkdown, .stText {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { color: var(--text-primary); font-weight: 600; letter-spacing: -0.01em; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.4rem; }
+h3 { font-size: 1.15rem; }
+p, span, label { color: var(--text-secondary); }
+
+/* ── Hero / page banner ───────────────────────────────────────────── */
+.hero-banner {
+    background: linear-gradient(135deg, #18233a 0%, #1f2b45 100%);
+    border: 1px solid var(--border-soft);
+    border-left: 4px solid var(--accent);
+    padding: 22px 28px;
+    border-radius: var(--radius);
+    margin-bottom: 22px;
+    box-shadow: var(--shadow);
+}
+.hero-title {
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+.hero-title span { color: var(--accent); }
+.hero-tagline {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin: 0;
+    line-height: 1.55;
+}
+
+.page-header { margin-bottom: 20px; }
+.page-title  { font-size: 1.6rem; font-weight: 600; margin-bottom: 4px; color: var(--text-primary); }
+.page-subtitle { font-size: 0.95rem; color: var(--text-muted); margin: 0; }
+
+/* ── KPI cards ────────────────────────────────────────────────────── */
+.kpi-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    padding: 18px 18px;
+    transition: transform .15s ease, border-color .15s ease;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    height: 100%;
+}
+.kpi-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+.kpi-card .kpi-label {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+.kpi-card .kpi-value {
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.1;
+}
+.kpi-card .kpi-sub {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+.kpi-card.healthy  .kpi-value { color: var(--healthy);  }
+.kpi-card.warning  .kpi-value { color: var(--warning);  }
+.kpi-card.danger   .kpi-value { color: var(--danger);   }
+.kpi-card.critical .kpi-value { color: var(--critical); }
+.kpi-card.info     .kpi-value { color: var(--accent);   }
+
+/* ── AI Summary card ─────────────────────────────────────────────── */
+.ai-summary {
+    background: linear-gradient(135deg, #18233a 0%, #1c2a48 100%);
+    border-radius: var(--radius);
+    border: 1px solid var(--border-soft);
+    padding: 22px 26px;
+    margin: 6px 0 22px;
+    position: relative;
+    overflow: hidden;
+}
+.ai-summary::before {
+    content: ""; position: absolute; top: 0; left: 0; width: 4px; height: 100%;
+}
+.ai-summary.healthy::before  { background: var(--healthy); }
+.ai-summary.minor::before    { background: var(--info); }
+.ai-summary.elevated::before { background: var(--warning); }
+.ai-summary.high::before     { background: var(--critical); }
+.ai-summary .ai-headline {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    display: flex; align-items: center; gap: 10px;
+}
+.ai-summary .ai-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--accent);
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.08em;
+}
+.ai-summary .ai-text {
+    font-size: 0.98rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+    margin: 0;
+}
+
+/* ── Alert cards (Risk Monitor) ───────────────────────────────────── */
+.alert-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-soft);
+    border-left: 5px solid var(--warning);
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+    transition: border-color .15s ease;
+}
+.alert-card:hover { border-color: var(--accent); }
+.alert-card.critical { border-left-color: var(--critical); }
+.alert-card.high     { border-left-color: var(--danger); }
+.alert-card.medium   { border-left-color: var(--warning); }
+
+.alert-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 10px;
+}
+.alert-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+.alert-title.critical { color: #fca5a5; }
+.alert-title.high     { color: #fdba74; }
+.alert-title.medium   { color: #fde047; }
+
+.alert-meta {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    display: flex; gap: 18px;
+}
+.alert-prob {
+    font-size: 1.4rem; font-weight: 700; color: var(--accent);
+    font-feature-settings: 'tnum';
+}
+.alert-section { margin-top: 12px; }
+.alert-section-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+.alert-list { padding-left: 22px; margin: 0; color: var(--text-secondary); }
+.alert-list li { margin: 4px 0; font-size: 0.93rem; line-height: 1.5; }
+
+/* ── Recommendation cards ─────────────────────────────────────────── */
+.rec-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-soft);
+    border-left: 5px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    margin-bottom: 14px;
+}
+.rec-card.high   { border-left-color: var(--danger); }
+.rec-card.medium { border-left-color: var(--warning); }
+.rec-card.low    { border-left-color: var(--healthy); }
+
+.rec-card .rec-issue {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+.rec-card .rec-impact {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    margin-bottom: 12px;
+}
+.rec-card .rec-actions { list-style: none; padding: 0; margin: 0; }
+.rec-card .rec-actions li {
+    padding: 6px 0 6px 24px;
+    position: relative;
+    color: var(--text-secondary);
+    font-size: 0.93rem;
+}
+.rec-card .rec-actions li::before {
+    content: "•";
+    color: var(--accent);
+    position: absolute; left: 8px; top: 6px;
+    font-weight: 700;
+}
+.rec-urgency {
+    display: inline-block;
+    font-size: 0.7rem;
+    padding: 3px 9px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    font-weight: 600;
+    float: right;
+}
+.rec-urgency.high   { background: rgba(239, 68, 68, 0.15); color: #fca5a5; }
+.rec-urgency.medium { background: rgba(245, 158, 11, 0.15); color: #fcd34d; }
+.rec-urgency.low    { background: rgba(34, 197, 94, 0.15); color: #86efac; }
+
+/* ── Pipeline status (Upload page) ────────────────────────────────── */
+.pipeline-status {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    padding: 16px 22px;
+    margin: 10px 0;
+}
+.pipeline-step {
+    display: flex; align-items: center; gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--border-soft);
+}
+.pipeline-step:last-child { border-bottom: none; }
+.pipeline-step .step-icon {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; font-weight: 700;
+}
+.pipeline-step.done .step-icon  { background: var(--healthy); color: white; }
+.pipeline-step.active .step-icon{ background: var(--accent); color: white; }
+.pipeline-step.pending .step-icon { background: #374151; color: #9ca3af; }
+.pipeline-step.failed .step-icon  { background: var(--danger); color: white; }
+.pipeline-step .step-label { color: var(--text-primary); font-size: 0.95rem; }
+.pipeline-step.pending .step-label { color: var(--text-muted); }
+
+/* ── Upload drop area ────────────────────────────────────────────── */
+[data-testid="stFileUploader"] {
+    background: var(--bg-surface);
+    border: 2px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 6px;
+    transition: border-color .2s ease, background .2s ease;
+}
+[data-testid="stFileUploader"]:hover {
+    border-color: var(--accent);
+    background: var(--bg-surface-2);
+}
+[data-testid="stFileUploader"] section {
+    background: transparent !important;
+    border: none !important;
+}
+[data-testid="stFileUploader"] section [data-testid="stFileUploaderDropzoneInstructions"] {
+    color: var(--text-secondary);
+}
+
+/* ── Buttons ──────────────────────────────────────────────────────── */
+.stButton > button {
+    background: var(--accent);
+    color: #0d1421;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    padding: 0.55rem 1.4rem;
+    font-size: 0.94rem;
+    transition: background .15s ease, transform .1s ease;
+}
+.stButton > button:hover {
+    background: #67ddff;
+    transform: translateY(-1px);
+}
+.stButton > button:disabled {
+    background: #374151;
+    color: #9ca3af;
+    transform: none;
+}
+
+/* Secondary button variant */
+.stButton.secondary > button { background: var(--bg-surface-2); color: var(--text-primary); border: 1px solid var(--border); }
+
+/* ── Tabs ─────────────────────────────────────────────────────────── */
+.stTabs [data-baseweb="tab-list"] {
+    background: var(--bg-surface);
+    padding: 4px;
+    border-radius: var(--radius-sm);
+    gap: 4px;
+    border: 1px solid var(--border-soft);
+}
+.stTabs [data-baseweb="tab"] {
+    background: transparent;
+    color: var(--text-secondary);
+    border-radius: 6px;
+    padding: 0.45rem 1.1rem;
+    font-weight: 500;
+}
+.stTabs [aria-selected="true"] {
+    background: var(--bg-surface-2);
+    color: var(--text-primary);
+}
+
+/* ── Expanders ────────────────────────────────────────────────────── */
+[data-testid="stExpander"] {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    margin: 8px 0;
+}
+[data-testid="stExpander"] summary {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* ── DataFrames / tables ─────────────────────────────────────────── */
+[data-testid="stDataFrame"] { background: var(--bg-surface); border-radius: var(--radius-sm); }
+
+/* ── Metrics ──────────────────────────────────────────────────────── */
+[data-testid="stMetric"] {
+    background: var(--bg-surface);
+    padding: 14px 18px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-soft);
+}
+
+/* ── Risk badges ──────────────────────────────────────────────────── */
+.risk-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+.risk-badge.low      { background: rgba(34, 197, 94, 0.18); color: #86efac; }
+.risk-badge.medium   { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+.risk-badge.high     { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+.risk-badge.critical { background: rgba(220, 38, 38, 0.25); color: #fecaca; }
+
+/* ── Helpers ──────────────────────────────────────────────────────── */
+.muted { color: var(--text-muted); font-size: 0.85rem; }
+.small { font-size: 0.83rem; }
+hr { border-color: var(--border-soft); }
+
+/* ── Scrollbar ───────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* ── Section dividers ────────────────────────────────────────────── */
+.section-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-soft), transparent);
+    margin: 28px 0 22px;
+}
+
+/* ── System Health bar ───────────────────────────────────────────── */
+.health-bar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    padding: 10px 16px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+.hb-overall {
+    font-size: 0.82rem;
+    padding: 4px 10px;
+    border: 1px solid;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.02);
+    letter-spacing: 0.05em;
+}
+.hb-overall b { font-weight: 700; }
+.hb-pills {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    flex: 1;
+}
+.hb-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    background: var(--bg-surface-2);
+    border-radius: 999px;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-soft);
+    cursor: help;
+}
+.hb-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    box-shadow: 0 0 6px currentColor;
+}
+.hb-label { color: var(--text-secondary); }
+.hb-icon  { font-size: 0.7rem; font-weight: 700; }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   EDA DASHBOARD — Additional classes (Engineering Advanced page)
+═══════════════════════════════════════════════════════════════════════ */
+
+/* ── EDA section header ─────────────────────────────────────────────── */
+.eda-section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    background: linear-gradient(90deg, #18233a 0%, rgba(24,35,58,0.4) 100%);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    margin: 8px 0 20px;
+}
+.eda-section-icon {
+    font-size: 1.5rem;
+    line-height: 1;
+}
+.eda-section-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+}
+.eda-section-subtitle {
+    font-size: 0.83rem;
+    color: var(--text-muted);
+    margin: 2px 0 0;
+}
+
+/* ── EDA insight / interpretation box ──────────────────────────────── */
+.eda-insight-box {
+    background: linear-gradient(135deg, rgba(56,189,248,0.06) 0%, rgba(129,140,248,0.06) 100%);
+    border: 1px solid rgba(56,189,248,0.18);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius-sm);
+    padding: 12px 18px;
+    margin-top: 10px;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+}
+.eda-insight-box .insight-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+.eda-insight-box.warning {
+    border-left-color: var(--warning);
+    background: linear-gradient(135deg, rgba(245,158,11,0.06) 0%, rgba(249,115,22,0.04) 100%);
+    border-color: rgba(245,158,11,0.18);
+}
+.eda-insight-box.danger {
+    border-left-color: var(--danger);
+    background: linear-gradient(135deg, rgba(239,68,68,0.06) 0%, rgba(239,68,68,0.04) 100%);
+    border-color: rgba(239,68,68,0.18);
+}
+.eda-insight-box.healthy {
+    border-left-color: var(--healthy);
+    background: linear-gradient(135deg, rgba(34,197,94,0.06) 0%, rgba(34,197,94,0.04) 100%);
+    border-color: rgba(34,197,94,0.18);
+}
+
+/* ── EDA KPI row ─────────────────────────────────────────────────────── */
+.eda-kpi-row {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 26px;
+}
+.eda-kpi-card {
+    flex: 1;
+    min-width: 140px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    padding: 18px 20px 16px;
+    position: relative;
+    overflow: hidden;
+    transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+.eda-kpi-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    box-shadow: 0 6px 20px rgba(56,189,248,0.12);
+}
+.eda-kpi-card::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent);
+    border-radius: var(--radius) var(--radius) 0 0;
+}
+.eda-kpi-card.healthy::after  { background: var(--healthy); }
+.eda-kpi-card.warning::after  { background: var(--warning); }
+.eda-kpi-card.danger::after   { background: var(--danger); }
+.eda-kpi-card.critical::after { background: var(--critical); }
+.eda-kpi-card.purple::after   { background: var(--accent-2); }
+
+.eda-kpi-icon {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    display: block;
+}
+.eda-kpi-label {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+.eda-kpi-value {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.1;
+    font-feature-settings: 'tnum';
+}
+.eda-kpi-value.healthy  { color: var(--healthy); }
+.eda-kpi-value.warning  { color: var(--warning); }
+.eda-kpi-value.danger   { color: var(--danger); }
+.eda-kpi-value.accent   { color: var(--accent); }
+.eda-kpi-value.purple   { color: var(--accent-2); }
+
+.eda-kpi-trend {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 5px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* ── EDA chart caption ──────────────────────────────────────────────── */
+.eda-chart-caption {
+    font-size: 0.79rem;
+    color: var(--text-muted);
+    text-align: right;
+    margin-top: -6px;
+    margin-bottom: 10px;
+    font-style: italic;
+}
+
+/* ── EDA tab styling overrides ──────────────────────────────────────── */
+.eda-tab-content {
+    padding: 8px 0;
+}
+
+/* Subtle divider between chart + insight */
+.eda-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-soft), transparent);
+    margin: 18px 0;
+}
+
